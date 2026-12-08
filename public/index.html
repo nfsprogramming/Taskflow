@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TaskFlow</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="auth" hidden>
+  <div class="hero">
+    <h1>Get it done, beautifully.</h1>
+    <div class="float">✓ Ship the project</div>
+    <div class="float two">⚡ Updates live</div>
+  </div>
+  <form id="authForm" class="panel">
+    <h2 id="authTitle">Log in</h2>
+    <input name="name" placeholder="Your name" aria-label="Name" hidden>
+    <input name="email" type="email" placeholder="Email" aria-label="Email" required>
+    <input name="password" type="password" placeholder="Password" aria-label="Password" minlength="6" required>
+    <button>Log in</button>
+    <p class="error" id="authError" role="alert"></p>
+    <button type="button" class="link" id="switch">Create an account</button>
+  </form>
+</section>
+
+<main id="app" hidden>
+  <header><h2 id="hello"></h2><button class="link" id="logout">Log out</button></header>
+  <div class="tools">
+    <input id="search" placeholder="Search tasks" aria-label="Search tasks">
+    <button id="add">New task</button>
+  </div>
+  <p class="error" id="appError" role="alert"></p>
+  <div id="board"></div>
+</main>
+
+<dialog id="dialog">
+  <form id="taskForm" class="panel">
+    <h2 id="formTitle"></h2>
+    <input name="title" placeholder="Title" aria-label="Title" maxlength="120" required>
+    <textarea name="description" placeholder="Details" aria-label="Details" rows="3"></textarea>
+    <select name="status" aria-label="Status"><option value="todo">To do</option><option value="doing">In progress</option><option value="done">Done</option></select>
+    <select name="priority" aria-label="Priority"><option value="low">Low priority</option><option value="medium" selected>Medium priority</option><option value="high">High priority</option></select>
+    <input name="due" type="date" aria-label="Due date">
+    <button>Save task</button>
+    <button type="button" class="link" id="cancel">Cancel</button>
+  </form>
+</dialog>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
